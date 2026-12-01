@@ -17,6 +17,10 @@ public class ProductException:Exception
     {
         return new ProductException(StatusCodes.Status404NotFound, message);
     }
+    public static ProductException ProductOwnerNotFound(string message = "Product Owner not found.")
+    {
+        return new ProductException(StatusCodes.Status404NotFound, message);
+    }
     public static ProductException NameRequired() =>
         new(StatusCodes.Status400BadRequest, "Product name is required");
 

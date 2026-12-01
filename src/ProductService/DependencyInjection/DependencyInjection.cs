@@ -1,5 +1,8 @@
-﻿using MassTransit;
+﻿using System.Text;
+using MassTransit;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using ProductService.Application.Repository;
 using ProductService.Infrastructure;
 using ProductService.Infrastructure.RepositoryImplementations;
@@ -15,6 +18,26 @@ public static class DependencyInjection
         service.AddDbContext<AppDb>(options=>
             options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
         service.AddScoped<IProductRepository, ProductRepository>();
+        // 3. JWT Authentication
+        var jwtSecret = configuration["Jwt:SecretKey"]
+                        ?? throw new InvalidOperationException("Jwt:SecretKey is missing from configuration.");
+
+        service.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+                    ValidIssuer = configuration["Jwt:Issuer"],
+                    ValidAudience = configuration["Jwt:Audience"],
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecret)),
+                    ClockSkew = TimeSpan.Zero
+                };
+            });
+
         return service;
     }
 

@@ -14,13 +14,12 @@ public class UserRepository:IUserRepository
         _db = db;
     }
 
-    public Task AddUserAsync(User user,CancellationToken cancellationToken)
+    public async Task AddUserAsync(User user,CancellationToken cancellationToken)
     {
         try
         {
             _db.Users.AddAsync(user);
-            _db.SaveChangesAsync(cancellationToken);
-            return Task.CompletedTask;
+            await _db.SaveChangesAsync(cancellationToken);
         }
         catch (Exception e)
         {

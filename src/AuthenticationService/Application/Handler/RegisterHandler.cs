@@ -26,13 +26,20 @@ public class RegisterHandler:IRequestHandler<RegisterCommand,Guid>
     {
         try
         {
+            var accountExist = await _authRepository.GetByEmailAsync(request.Dto.Email, cancellationToken);
+            if (accountExist != null)
+                throw AuthenticationException.EmailAlreadyExists();
             var dto = request.Dto;
             var hashedPassword = _passwordService.Hash(dto.Password);
-            var account = AuthObjectMappings.ToAuthAccount(request.Dto,hashedPassword);
+            var account = AuthObjectMappings.ToAuthAccount(request.Dto, hashedPassword);
             await _authRepository.AddAsync(account, cancellationToken);
             var message = AuthObjectMappings.ToUserRegistered(dto, account.Id, account.CreatedAt);
             await _publishEndpoint.Publish(message, cancellationToken);
             return account.Id;
+        }
+        catch (AuthenticationException ae)
+        {
+            throw;
         }
         catch (Exception e)
         {

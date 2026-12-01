@@ -15,12 +15,12 @@ public class CreateUserHandler:IRequestHandler<CreateUserCommand>
         _userRepository = userRepository;
     }
 
-    public Task Handle(CreateUserCommand request, CancellationToken cancellationToken)
+    public async Task Handle(CreateUserCommand request, CancellationToken cancellationToken)
     {
         try
         {
             var user = UserObjectMappings.ToUser(request);
-            return _userRepository.AddUserAsync(user, cancellationToken);
+            await  _userRepository.AddUserAsync(user, cancellationToken);
         }
         catch (UserException ue)
         {

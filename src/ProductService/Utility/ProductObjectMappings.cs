@@ -16,7 +16,8 @@ public class ProductObjectMappings
             imageUrl: dto.ImageUrl,
             price: dto.Price,
             stockQuantity: dto.StockQuantity,
-            category: dto.Category
+            category: dto.Category,
+            sellerId:dto.SellerId
         );
     }
     

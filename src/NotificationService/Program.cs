@@ -18,6 +18,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseAuthentication();     
+app.UseAuthorization();
 app.MapGet("/", () => "NotificationService is running");
-
 app.Run();

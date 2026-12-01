@@ -9,7 +9,8 @@ public record CreateProductDto
     [Required(ErrorMessage = "Product name is required")]
     [StringLength(100, MinimumLength = 2, ErrorMessage = "Product name must be between 2 and 100 characters")]
     public string Name { get; init; } = string.Empty;
-
+    [StringLength(50, ErrorMessage = "Description cannot exceed 1000 characters")]
+    public Guid SellerId  { get; init; } 
     [StringLength(1000, ErrorMessage = "Description cannot exceed 1000 characters")]
     public string Description { get; init; } = string.Empty;
     

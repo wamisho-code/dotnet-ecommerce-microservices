@@ -5,6 +5,7 @@ using ProductService.Domain.ProductException;
 public class Product
 {
     public Guid Id { get; private set; }
+    public Guid SellerId { get; private set; }
     public string Name { get; private set; } = string.Empty;
     public string Description { get; private set; } = string.Empty;
     public decimal Price { get; private set; }
@@ -22,7 +23,8 @@ public class Product
         decimal price,
         int stockQuantity,
         string category,
-        string imageUrl )
+        string imageUrl ,
+        Guid sellerId)
     {
         ValidateName(name);
         ValidatePrice(price);
@@ -31,7 +33,8 @@ public class Product
             throw ProductException.ProductException.NegativeStock();
         if (string.IsNullOrWhiteSpace(category))
             throw ProductException.ProductException.CategoryRequired();
-
+        if(sellerId==Guid.Empty)
+            throw ProductException.ProductException.ProductOwnerNotFound();
         return new Product
         {
             Id = Guid.NewGuid(),

@@ -42,4 +42,28 @@ public class AuthController:ControllerBase
             return StatusCode(StatusCodes.Status500InternalServerError, "Something went wrong!");
         }
     }
+    [HttpPost("login")]
+    public async Task<ActionResult<LoginResponseDto>> Login(LoginRequestDto dto)
+    {
+        try
+        {
+            var command = AuthObjectMappings.ToLoginCommand(dto);
+            var result=await _mediator.Send(command);
+            return StatusCode(StatusCodes.Status200OK, result);
+        }
+        catch (AuthenticationException ae)
+        {
+            if (ae.StatusCode > 500)
+            {
+                _logger.LogError(ae, ae.Message);
+                return StatusCode(ae.StatusCode, "Something went wrong!");
+            }
+            return StatusCode(ae.StatusCode, ae.Message);
+        }
+        catch (Exception e)
+        {
+            _logger.LogError(e,e.Message);
+            return StatusCode(StatusCodes.Status500InternalServerError, "Something went wrong!");
+        }
+    }
 }

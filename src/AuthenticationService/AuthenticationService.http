@@ -3,9 +3,22 @@
 GET {{AuthenticationService_HostAddress}}/openapi/v1.json
 Accept: application/json
 
-###
-
-GET {{AuthenticationService_HostAddress}}/weatherforecast/
-Accept: application/json
 
 ###
+POST {{AuthenticationService_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Abebe Bikila",
+  "email": "abebe.bikila@example.com",
+  "password": "StrongPassword123!",
+  "phone": "0911234567"
+}
+###
+POST {{AuthenticationService_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "abebe.bikila@example.com",
+  "password": "StrongPassword123!"
+}

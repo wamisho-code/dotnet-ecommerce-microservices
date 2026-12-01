@@ -10,3 +10,4 @@ C:\Users\12404\Desktop\ShopEvents\src\Contracts\obj\Debug\net11.0\refint\Contrac
 C:\Users\12404\Desktop\ShopEvents\src\Contracts\obj\Debug\net11.0\Contracts.pdb
 C:\Users\12404\Desktop\ShopEvents\src\Contracts\obj\Debug\net11.0\ref\Contracts.dll
 C:\Users\12404\Desktop\ShopEvents\src\Contracts\obj\Debug\net11.0\Contracts.csproj.Up2Date
+C:\Users\12404\Desktop\ShopEvents\src\Contracts\obj\Debug\net11.0\Contracts.sourcelink.json

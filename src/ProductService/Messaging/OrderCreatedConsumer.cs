@@ -7,10 +7,10 @@ namespace ProductService.Messaging;
 
 public class OrderCreatedConsumer:IConsumer<OrderCreated>
 {
-    private readonly Logger<OrderCreatedConsumer> _logger;
+    private readonly ILogger<OrderCreatedConsumer> _logger;
     private readonly IMediator _mediator;
 
-    public OrderCreatedConsumer(Logger<OrderCreatedConsumer> logger, IMediator mediator)
+    public OrderCreatedConsumer(ILogger<OrderCreatedConsumer> logger, IMediator mediator)
     {
         _logger = logger;
         _mediator = mediator;
