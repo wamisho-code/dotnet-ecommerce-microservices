@@ -1,0 +1,11 @@
+@NotificationService_HostAddress = http://localhost:5016
+
+GET {{NotificationService_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{NotificationService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

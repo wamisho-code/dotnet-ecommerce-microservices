@@ -1,0 +1,31 @@
+﻿namespace OrderService.Domain.OrderException;
+
+public class OrderException:Exception
+{
+    public int StatusCode { get; }
+    public OrderException (int statusCode,string message):base(message)
+    {
+        StatusCode = statusCode;
+    }
+
+    public static OrderException NoProductIdFound()
+    {
+        return new OrderException(StatusCodes.Status404NotFound, "Product can't be found");
+    }
+
+    public static OrderException QuantityLessThanZero()
+    {
+        return new OrderException(StatusCodes.Status400BadRequest, "Quantity can't be less thank zero");
+    }
+
+    public static OrderException NoEmailFound()
+    {
+        return new OrderException(StatusCodes.Status400BadRequest, "Email is required");
+    }
+
+    public static OrderException SomethingWentWrong(Exception e)
+    {
+        return new OrderException(StatusCodes.Status500InternalServerError, e.Message);
+    }
+    
+}
