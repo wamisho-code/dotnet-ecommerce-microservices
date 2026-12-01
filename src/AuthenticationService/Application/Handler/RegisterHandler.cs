@@ -2,6 +2,7 @@
 using AuthenticationService.Application.Repository;
 using AuthenticationService.Domain;
 using AuthenticationService.Utilitty;
+using MassTransit;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 
@@ -11,12 +12,14 @@ public class RegisterHandler:IRequestHandler<RegisterCommand,Guid>
 {
     private readonly IAuthRepository _authRepository;
     private readonly IPasswordService _passwordService;
+    private readonly IPublishEndpoint _publishEndpoint;
 
     public RegisterHandler(IAuthRepository authRepository,
-        IPasswordService passwordService)
+        IPasswordService passwordService,IPublishEndpoint publishEndpoint)
     {
         _authRepository = authRepository;
         _passwordService=passwordService;
+        _publishEndpoint = publishEndpoint;
     }
 
     public async Task<Guid> Handle(RegisterCommand request, CancellationToken cancellationToken)
@@ -26,7 +29,9 @@ public class RegisterHandler:IRequestHandler<RegisterCommand,Guid>
             var dto = request.Dto;
             var hashedPassword = _passwordService.Hash(dto.Password);
             var account = AuthObjectMappings.ToAuthAccount(request.Dto,hashedPassword);
-            _authRepository.AddAsync(account, cancellationToken);
+            await _authRepository.AddAsync(account, cancellationToken);
+            var message = AuthObjectMappings.ToUserRegistered(dto, account.Id, account.CreatedAt);
+            await _publishEndpoint.Publish(message, cancellationToken);
             return account.Id;
         }
         catch (Exception e)

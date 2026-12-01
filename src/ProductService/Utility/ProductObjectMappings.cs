@@ -1,4 +1,5 @@
-﻿using ProductService.Application.Command;
+﻿using Contracts.Events;
+using ProductService.Application.Command;
 using ProductService.Application.Dto;
 using ProductService.Application.Query;
 using ProductService.Domain;
@@ -9,13 +10,16 @@ public class ProductObjectMappings
 {
     public static Product ToProduct(CreateProductDto dto)
     {
-        return new Product
-        {
-            Name = dto.Name,
-            Description = dto.Description,
-            Price = dto.Price,
-        };
+        return Product.Create(
+            name: dto.Name,
+            description: dto.Name,
+            imageUrl: dto.ImageUrl,
+            price: dto.Price,
+            stockQuantity: dto.StockQuantity,
+            category: dto.Category
+        );
     }
+    
 
     public static ProductResponseDto ToProductResponseDto(Product product)
     {
@@ -41,4 +45,19 @@ public class ProductObjectMappings
 
     public static GetProductByIdQuery ToGetProductByIdQuery(Guid id)
         => new GetProductByIdQuery { id = id };
+
+    public static UpdateStockCommand ToUpdateStockCommand(OrderCreated orderCreated)
+        => new UpdateStockCommand(orderCreated);
+
+    public static UpdateProductDetailsCommand ToUpdateProductDetailsCommand(Guid id, UpdateProductDetailsDto dto)
+        => new UpdateProductDetailsCommand(id, dto);
+    
+    public static ChangePriceCommand ToChangePriceCommand(Guid id, ChangePriceDto dto)
+        => new ChangePriceCommand(id, dto);
+    
+    public static ActivateProductCommand ToActivateProductCommand(Guid id)
+        => new ActivateProductCommand(id);
+    public static DeActivateProductCommand ToDeActivateProductCommand(Guid id)
+        => new DeActivateProductCommand(id);
+
 }

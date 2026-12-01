@@ -10,6 +10,8 @@ namespace ProductService.Presentation;
 public class ProductController:ControllerBase
 {
     private readonly IMediator _mediator;
+    private readonly ILogger<ProductController> _logger;
+
 
     public ProductController(IMediator mediator)
     {
@@ -27,7 +29,16 @@ public class ProductController:ControllerBase
         }
         catch (ProductException pe)
         {
+            if (pe.StatusCode > 500)
+            {
+                _logger.LogError(pe, pe.Message);
+                return StatusCode(pe.StatusCode, "Something went wrong!");
+            }
             return StatusCode(pe.StatusCode, pe.Message);
+        }catch (Exception e)
+        {
+            _logger.LogError(e,e.Message);
+            return StatusCode(StatusCodes.Status500InternalServerError, "Something went wrong!");
         }
     }
 
@@ -42,7 +53,16 @@ public class ProductController:ControllerBase
         }
         catch (ProductException pe)
         {
+            if (pe.StatusCode > 500)
+            {
+                _logger.LogError(pe, pe.Message);
+                return StatusCode(pe.StatusCode, "Something went wrong!");
+            }
             return StatusCode(pe.StatusCode, pe.Message);
+        }catch (Exception e)
+        {
+            _logger.LogError(e,e.Message);
+            return StatusCode(StatusCodes.Status500InternalServerError, "Something went wrong!");
         }
     }
     [HttpGet("get/{id}")]
@@ -56,7 +76,16 @@ public class ProductController:ControllerBase
         }
         catch (ProductException pe)
         {
+            if (pe.StatusCode > 500)
+            {
+                _logger.LogError(pe, pe.Message);
+                return StatusCode(pe.StatusCode, "Something went wrong!");
+            }
             return StatusCode(pe.StatusCode, pe.Message);
+        }catch (Exception e)
+        {
+            _logger.LogError(e,e.Message);
+            return StatusCode(StatusCodes.Status500InternalServerError, "Something went wrong!");
         }
     }
     [HttpDelete("delete/{id}")]
@@ -70,7 +99,111 @@ public class ProductController:ControllerBase
         }
         catch (ProductException pe)
         {
+            if (pe.StatusCode > 500)
+            {
+                _logger.LogError(pe, pe.Message);
+                return StatusCode(pe.StatusCode, "Something went wrong!");
+            }
             return StatusCode(pe.StatusCode, pe.Message);
+        }catch (Exception e)
+        {
+            _logger.LogError(e,e.Message);
+            return StatusCode(StatusCodes.Status500InternalServerError, "Something went wrong!");
         }
     }
+    [HttpPost("update-details/{id}")]
+    public async Task<ActionResult> UpdateProductDetails(Guid id,UpdateProductDetailsDto dto)
+    {
+        try
+        {
+            var command = ProductObjectMappings.ToUpdateProductDetailsCommand(id,dto);
+            await _mediator.Send(command);
+            return StatusCode(StatusCodes.Status200OK,"Product Detail updated");
+        }
+        catch (ProductException pe)
+        {
+            if (pe.StatusCode > 500)
+            {
+                _logger.LogError(pe, pe.Message);
+                return StatusCode(pe.StatusCode, "Something went wrong!");
+            }
+            return StatusCode(pe.StatusCode, pe.Message);
+        }catch (Exception e)
+        {
+            _logger.LogError(e,e.Message);
+            return StatusCode(StatusCodes.Status500InternalServerError, "Something went wrong!");
+        }
+    }
+    
+    [HttpPost("change-price/{id}")]
+    public async Task<ActionResult> ChangePrice(Guid id,ChangePriceDto dto)
+    {
+        try
+        {
+            var command = ProductObjectMappings.ToChangePriceCommand(id,dto);
+            await _mediator.Send(command);
+            return StatusCode(StatusCodes.Status200OK,"Product price updated");
+        }
+        catch (ProductException pe)
+        {
+            if (pe.StatusCode > 500)
+            {
+                _logger.LogError(pe, pe.Message);
+                return StatusCode(pe.StatusCode, "Something went wrong!");
+            }
+            return StatusCode(pe.StatusCode, pe.Message);
+        }catch (Exception e)
+        {
+            _logger.LogError(e,e.Message);
+            return StatusCode(StatusCodes.Status500InternalServerError, "Something went wrong!");
+        }
+    }
+    [HttpPost("change-price/{id}")]
+    public async Task<ActionResult> ActivateProduct(Guid id)
+    {
+        try
+        {
+            var command = ProductObjectMappings.ToActivateProductCommand(id);
+            await _mediator.Send(command);
+            return StatusCode(StatusCodes.Status200OK,"Product activated successfully!");
+        }
+        catch (ProductException pe)
+        {
+            if (pe.StatusCode > 500)
+            {
+                _logger.LogError(pe, pe.Message);
+                return StatusCode(pe.StatusCode, "Something went wrong!");
+            }
+            return StatusCode(pe.StatusCode, pe.Message);
+        }catch (Exception e)
+        {
+            _logger.LogError(e,e.Message);
+            return StatusCode(StatusCodes.Status500InternalServerError, "Something went wrong!");
+        }
+    }
+    [HttpPost("change-price/{id}")]
+    public async Task<ActionResult> DeActivateProduct(Guid id)
+    {
+        try
+        {
+            var command = ProductObjectMappings.ToDeActivateProductCommand(id);
+            await _mediator.Send(command);
+            return StatusCode(StatusCodes.Status200OK,"Product deactivated successfully!");
+        }
+        catch (ProductException pe)
+        {
+            if (pe.StatusCode > 500)
+            {
+                _logger.LogError(pe, pe.Message);
+                return StatusCode(pe.StatusCode, "Something went wrong!");
+            }
+            return StatusCode(pe.StatusCode, pe.Message);
+        }catch (Exception e)
+        {
+            _logger.LogError(e,e.Message);
+            return StatusCode(StatusCodes.Status500InternalServerError, "Something went wrong!");
+        }
+    }
+
+    
 }

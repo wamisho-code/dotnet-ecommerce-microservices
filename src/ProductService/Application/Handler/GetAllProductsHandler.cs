@@ -15,11 +15,11 @@ public class GetAllProductsHandler:IRequestHandler<GetAllProductsQuery,List<Prod
         _productRepository = productRepository;
     }
 
-    public  Task<List<ProductResponseDto>> Handle(GetAllProductsQuery request, CancellationToken cancellationToken)
+    public async Task<List<ProductResponseDto>> Handle(GetAllProductsQuery request, CancellationToken cancellationToken)
     {
         try
         {
-            return  _productRepository.GetAllProductAsync(cancellationToken);
+            return await _productRepository.GetAllProductAsync(cancellationToken);
         }
         catch (ProductException)
         {

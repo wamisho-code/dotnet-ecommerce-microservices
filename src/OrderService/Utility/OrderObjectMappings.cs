@@ -16,4 +16,5 @@ public class OrderObjectMappings
 
     public static CreateOrderCommand ToCreateOrderCommand(CreateOrderDto dto)
         => new CreateOrderCommand(dto);
+    
 }

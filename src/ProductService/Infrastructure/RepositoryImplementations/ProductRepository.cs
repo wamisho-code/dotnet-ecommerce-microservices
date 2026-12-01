@@ -53,7 +53,10 @@ public class ProductRepository:IProductRepository
                 {
                     Name = p.Name,
                     Description = p.Description,
+                    ImageUrl = p.ImageUrl,
                     Price = p.Price,
+                    StockQuantity = p.StockQuantity,
+                    isActive = p.IsActive,
                     CreatedAt = p.CreatedAt
                 }).ToListAsync(cancellationToken);
             return products;
@@ -71,6 +74,114 @@ public class ProductRepository:IProductRepository
             var product = await _db.Products
                 .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
             return product;
+        }
+        catch (Exception e)
+        {
+            throw ProductException.SomethingWentWrong(e);
+        }
+    }
+
+    public async Task UpdateProductDetails(Product product,UpdateProductDetailsDto dto, CancellationToken cancellationToken)
+    {
+        try
+        {
+            product.UpdateDetails(
+                name:dto.Name,
+                description:product.Description,
+                imageUrl:product.ImageUrl,
+                category:product.Category
+                );
+            await _db.SaveChangesAsync(cancellationToken);
+        }
+        catch (ProductException pe)
+        {
+            throw;
+        }
+        catch (Exception e)
+        {
+            throw ProductException.SomethingWentWrong(e);
+        }
+    }
+
+    public async Task ReduceStockAsync(Product product,int quantity,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            product.ReduceStock(quantity);
+            await _db.SaveChangesAsync(cancellationToken);
+        }
+        catch (ProductException pe)
+        {
+            throw;
+        }
+        catch (Exception e)
+        {
+            throw ProductException.SomethingWentWrong(e);
+        }
+    }
+    public async Task IncreaseStockAsync(Product product,int quantity,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            product.AddStock(quantity);
+            await _db.SaveChangesAsync(cancellationToken);
+        }
+        catch (ProductException pe)
+        {
+            throw;
+        }
+        catch (Exception e)
+        {
+            throw ProductException.SomethingWentWrong(e);
+        }
+    }
+
+    public async Task ChangePriceAsync(Product product, decimal price, CancellationToken cancellationToken)
+    {
+        try
+        {
+            product.ChangePrice(price);
+            await _db.SaveChangesAsync(cancellationToken);
+        }
+        catch (ProductException pe)
+        {
+            throw;
+        }
+        catch (Exception e)
+        {
+            throw ProductException.SomethingWentWrong(e);
+        }
+    }
+
+    public async Task ActivateAsync(Product product, CancellationToken cancellationToken)
+    {
+        try
+        {
+            product.Activate();
+            await _db.SaveChangesAsync(cancellationToken);
+        }
+        catch (ProductException pe)
+        {
+            throw;
+        }
+        catch (Exception e)
+        {
+            throw ProductException.SomethingWentWrong(e);
+        }
+    }
+
+    public async Task DeActivateAsync(Product product, CancellationToken cancellationToken)
+    {
+        try
+        {
+            product.Deactivate();
+            await _db.SaveChangesAsync(cancellationToken);
+        }
+        catch (ProductException pe)
+        {
+            throw;
         }
         catch (Exception e)
         {
