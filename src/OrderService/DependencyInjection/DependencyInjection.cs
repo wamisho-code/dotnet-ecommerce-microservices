@@ -18,6 +18,12 @@ public static class DependencyInjection
             options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
         service.AddScoped<IOrderRepository,OrderRepository>();
         
+        service.AddHttpClient<IProductServiceCommunicate, ProductServiceCommunicate>(client =>
+        {
+            client.BaseAddress = new Uri(configuration["Services:ProductService"]!);
+            client.Timeout = TimeSpan.FromSeconds(5);   
+        });
+        
         // 3. JWT Authentication
         var jwtSecret = configuration["Jwt:SecretKey"]
                         ?? throw new InvalidOperationException("Jwt:SecretKey is missing from configuration.");

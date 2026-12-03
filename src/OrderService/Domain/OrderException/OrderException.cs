@@ -12,6 +12,14 @@ public class OrderException:Exception
     {
         return new OrderException(StatusCodes.Status404NotFound, "Product can't be found");
     }
+    public static OrderException NoSellerIdFound()
+    {
+        return new OrderException(StatusCodes.Status404NotFound, "Seller can't be found");
+    }
+    public static OrderException NoBuyerIdFound()
+    {
+        return new OrderException(StatusCodes.Status404NotFound, "Buyer can't be found");
+    }
 
     public static OrderException QuantityLessThanZero()
     {

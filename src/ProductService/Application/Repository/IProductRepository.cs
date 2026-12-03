@@ -9,10 +9,13 @@ public interface IProductRepository
     Task<bool> DeleteProductAsync(Product product,CancellationToken cancellationToken);
     Task<List<ProductResponseDto>> GetAllProductAsync(CancellationToken cancellationToken);
     Task<Product?> GetProductById(Guid id,CancellationToken cancellationToken);
+    Task<Product?> VerifyProductAsync(Guid productId, Guid sellerId, CancellationToken cancellationToken);
+
     Task UpdateProductDetails(Product product,UpdateProductDetailsDto dto,
         CancellationToken cancellationToken);
     Task ReduceStockAsync(Product product,int quantity,CancellationToken cancellationToken);
     Task IncreaseStockAsync(Product product,int quantity,CancellationToken cancellationToken);
+    
     
     Task ChangePriceAsync(Product product,decimal price,CancellationToken cancellationToken);
     Task ActivateAsync(Product product,CancellationToken cancellationToken);

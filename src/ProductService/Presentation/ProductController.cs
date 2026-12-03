@@ -66,12 +66,12 @@ public class ProductController:ControllerBase
         }
     }
     [HttpGet("get/{id}")]
-    public async Task<ActionResult<bool>> GetProductById(Guid id)
+    public async Task<ActionResult<ProductResponseDto>> GetProductById(Guid id)
     {
         try
         {
-            var command = ProductObjectMappings.ToGetProductByIdQuery(id);
-            var result = await _mediator.Send(command);
+            var query = ProductObjectMappings.ToGetProductByIdQuery(id);
+            var result = await _mediator.Send(query);
             return StatusCode(StatusCodes.Status200OK, result);
         }
         catch (ProductException pe)
@@ -87,6 +87,33 @@ public class ProductController:ControllerBase
             _logger.LogError(e,e.Message);
             return StatusCode(StatusCodes.Status500InternalServerError, "Something went wrong!");
         }
+    }
+
+    [HttpPost("verify")]
+    public async Task<ActionResult> VerifyProduct(VerifyProductRequestDto dto)
+    {
+        try
+        {
+            var query = ProductObjectMappings.ToVerifyProductQuery(dto);
+            var result = await _mediator.Send(query);
+            if (result == false)
+                throw ProductException.ProductNotFound();
+            return StatusCode(StatusCodes.Status200OK, result);
+        }
+        catch (ProductException pe)
+        {
+            if (pe.StatusCode > 500)
+            {
+                _logger.LogError(pe, pe.Message);
+                return StatusCode(pe.StatusCode, "Something went wrong!");
+            }
+            return StatusCode(pe.StatusCode, pe.Message);
+        }catch (Exception e)
+        {
+            _logger.LogError(e,e.Message);
+            return StatusCode(StatusCodes.Status500InternalServerError, "Something went wrong!");
+        }
+        
     }
     [HttpDelete("delete/{id}")]
     public async Task<ActionResult<bool>> GetAllProducts()

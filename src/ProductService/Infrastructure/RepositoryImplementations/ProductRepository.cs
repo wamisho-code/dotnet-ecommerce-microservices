@@ -56,7 +56,7 @@ public class ProductRepository:IProductRepository
                     ImageUrl = p.ImageUrl,
                     Price = p.Price,
                     StockQuantity = p.StockQuantity,
-                    isActive = p.IsActive,
+                    IsActive = p.IsActive,
                     CreatedAt = p.CreatedAt
                 }).ToListAsync(cancellationToken);
             return products;
@@ -73,6 +73,19 @@ public class ProductRepository:IProductRepository
         {
             var product = await _db.Products
                 .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
+            return product;
+        }
+        catch (Exception e)
+        {
+            throw ProductException.SomethingWentWrong(e);
+        }
+    }
+    public async Task<Product?> VerifyProductAsync(Guid productId,Guid sellerId, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var product = await _db.Products
+                .FirstOrDefaultAsync(p => p.Id == productId && p.SellerId==sellerId, cancellationToken);
             return product;
         }
         catch (Exception e)

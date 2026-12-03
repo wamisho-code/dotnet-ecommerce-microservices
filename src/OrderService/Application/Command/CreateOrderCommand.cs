@@ -2,4 +2,4 @@
 
 namespace OrderService.Application.Command;
 
-public record CreateOrderCommand(CreateOrderDto Dto):IRequest<Guid>;
+public record CreateOrderCommand(CreateOrderDto Dto,Guid BuyerId):IRequest<Guid>;

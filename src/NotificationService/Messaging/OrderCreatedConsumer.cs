@@ -22,7 +22,10 @@ public class OrderCreatedConsumer:IConsumer<OrderCreated>
         _logger.LogInformation(
             "Received OrderCreated: OrderId={OrderId}, MessageId={MessageId}",
             message.OrderId, context.MessageId);
-        var command = NotificationObjectMappings.ToOrderConfirmationCommand(message);
-        await _mediator.Send(command,context.CancellationToken);
+        //var command = NotificationObjectMappings.ToOrderConfirmationCommand(message);
+        var sellerNotifyCommand = NotificationObjectMappings.ToNotifySellerCommand(message);
+        await _mediator.Send(sellerNotifyCommand, context.CancellationToken);
+        var buyerNotifyCommand = NotificationObjectMappings.ToNotifyBuyerCommand(message);
+        await _mediator.Send(buyerNotifyCommand,context.CancellationToken);
     }
 }

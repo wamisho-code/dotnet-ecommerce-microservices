@@ -4,8 +4,17 @@ GET {{ProductService_HostAddress}}/openapi/v1.json
 Accept: application/json
 
 ###
+POST {{ProductService_HostAddress}}/api/product/post
+Content-Type: application/json
 
-GET {{ProductService_HostAddress}}/weatherforecast/
-Accept: application/json
+{
+  "name": "Test Laptop",
+  "description": "A product for testing orders",
+  "price": 999.99,
+  "stockQuantity": 10,
+  "category": "Electronics",
+  "imageUrl": "https://example.com/laptop.jpg",
+  "sellerId": "1772a93f-1b35-47db-aed9-d2f7fcca614a"
 
+}
 ###

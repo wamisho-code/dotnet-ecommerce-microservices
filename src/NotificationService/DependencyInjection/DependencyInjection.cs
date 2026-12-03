@@ -21,6 +21,7 @@ public static class DependencyInjection
         //     options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
         service.AddScoped<IEmailSenderRepository,EmailSenderRepository>();
         service.AddScoped<IRealtimeNotifier, SignalRNotifier>();
+        service.AddSignalR();
         // 3. JWT Authentication
         var jwtSecret = configuration["Jwt:SecretKey"]
                         ?? throw new InvalidOperationException("Jwt:SecretKey is missing from configuration.");

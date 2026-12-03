@@ -30,6 +30,9 @@ public class ProductObjectMappings
             Name = product.Name,
             Description = product.Description,
             Price = product.Price,
+            ImageUrl = product.ImageUrl,
+            StockQuantity = product.StockQuantity,
+            IsActive = product.IsActive,
             CreatedAt = product.CreatedAt
         };
     }
@@ -61,4 +64,6 @@ public class ProductObjectMappings
     public static DeActivateProductCommand ToDeActivateProductCommand(Guid id)
         => new DeActivateProductCommand(id);
 
+    public static VerifyProductQuery ToVerifyProductQuery(VerifyProductRequestDto dto)
+        => new VerifyProductQuery(dto);
 }

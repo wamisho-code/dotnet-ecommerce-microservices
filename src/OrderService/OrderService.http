@@ -10,10 +10,12 @@ Accept: application/json
 
 ###
 POST {{OrderService_HostAddress}}/api/orders
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjZhOTE5MzU1LTNmYjYtNDIzZC1hMGJiLTUzMDc1NDBmNWY5YSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6ImFiZWJlLmJpa2lsYUBleGFtcGxlLmNvbSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlVTRVIiLCJleHAiOjE3OTYyODc4NzUsImlzcyI6IlNob3BFdmVudHMuQXV0aCIsImF1ZCI6IlNob3BFdmVudHMifQ.afojPnrGoiLlLwOkUYo6PFjR-Fdm15y_QeTTK0XyJ7o
 Content-Type: application/json
 
 {
-  "productId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "productId": "8360b31d-76d3-4678-b41e-51d303625c4d",
+  "sellerId": "3fa85f64-5717-4562-b3fc-2c963f77afa6",
   "quantity": 2,
   "Email": "test@example.com"
 }

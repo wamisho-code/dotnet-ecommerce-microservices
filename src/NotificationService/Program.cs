@@ -1,4 +1,6 @@
 
+using NotificationService.Infrastructure.Realtime;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -21,4 +23,5 @@ app.UseHttpsRedirection();
 app.UseAuthentication();     
 app.UseAuthorization();
 app.MapGet("/", () => "NotificationService is running");
+app.MapHub<NotificationHub>("/hubs/notifications");
 app.Run();
