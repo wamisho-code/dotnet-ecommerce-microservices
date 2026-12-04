@@ -2,12 +2,13 @@
 
 public record ProductResponseDto
 {
-    public Guid Id { get; set; }
-    public string Name { get; set; }
-    public string Description { get; set; }
-    public string ImageUrl { get; set; }
-    public decimal Price { get; set; }
-    public int StockQuantity { get; set; }
-    public bool IsActive { get; set; }
-    public DateTime CreatedAt { get; set; }
+    public Guid Id { get; init; }
+    public Guid SellerId { get; init; }
+    public string Name { get; init; }
+    public string Description { get; init; }
+    public string ImageUrl { get; init; }
+    public decimal Price { get; init; }
+    public int StockQuantity { get; init; }
+    public bool IsActive { get; init; }
+    public DateTime CreatedAt { get; init; }
 }

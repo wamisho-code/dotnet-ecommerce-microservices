@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ProductService.Application.Dto;
 using ProductService.Domain.ProductException;
@@ -7,6 +8,7 @@ using ProductService.Utility;
 namespace ProductService.Presentation;
 [ApiController]
 [Route("/api/product")]
+[Authorize]
 public class ProductController:ControllerBase
 {
     private readonly IMediator _mediator;
@@ -29,7 +31,7 @@ public class ProductController:ControllerBase
         }
         catch (ProductException pe)
         {
-            if (pe.StatusCode > 500)
+            if (pe.StatusCode >= 500)
             {
                 _logger.LogError(pe, pe.Message);
                 return StatusCode(pe.StatusCode, "Something went wrong!");
@@ -53,7 +55,7 @@ public class ProductController:ControllerBase
         }
         catch (ProductException pe)
         {
-            if (pe.StatusCode > 500)
+            if (pe.StatusCode >= 500)
             {
                 _logger.LogError(pe, pe.Message);
                 return StatusCode(pe.StatusCode, "Something went wrong!");
@@ -65,6 +67,7 @@ public class ProductController:ControllerBase
             return StatusCode(StatusCodes.Status500InternalServerError, "Something went wrong!");
         }
     }
+    [AllowAnonymous]
     [HttpGet("get/{id}")]
     public async Task<ActionResult<ProductResponseDto>> GetProductById(Guid id)
     {
@@ -76,7 +79,7 @@ public class ProductController:ControllerBase
         }
         catch (ProductException pe)
         {
-            if (pe.StatusCode > 500)
+            if (pe.StatusCode >= 500)
             {
                 _logger.LogError(pe, pe.Message);
                 return StatusCode(pe.StatusCode, "Something went wrong!");
@@ -102,7 +105,7 @@ public class ProductController:ControllerBase
         }
         catch (ProductException pe)
         {
-            if (pe.StatusCode > 500)
+            if (pe.StatusCode >= 500)
             {
                 _logger.LogError(pe, pe.Message);
                 return StatusCode(pe.StatusCode, "Something went wrong!");
@@ -115,7 +118,8 @@ public class ProductController:ControllerBase
         }
         
     }
-    [HttpDelete("delete/{id}")]
+    [AllowAnonymous]
+    [HttpDelete("fetch-all")]
     public async Task<ActionResult<bool>> GetAllProducts()
     {
         try
@@ -126,7 +130,7 @@ public class ProductController:ControllerBase
         }
         catch (ProductException pe)
         {
-            if (pe.StatusCode > 500)
+            if (pe.StatusCode >= 500)
             {
                 _logger.LogError(pe, pe.Message);
                 return StatusCode(pe.StatusCode, "Something went wrong!");
@@ -149,7 +153,7 @@ public class ProductController:ControllerBase
         }
         catch (ProductException pe)
         {
-            if (pe.StatusCode > 500)
+            if (pe.StatusCode >= 500)
             {
                 _logger.LogError(pe, pe.Message);
                 return StatusCode(pe.StatusCode, "Something went wrong!");
@@ -173,7 +177,7 @@ public class ProductController:ControllerBase
         }
         catch (ProductException pe)
         {
-            if (pe.StatusCode > 500)
+            if (pe.StatusCode >= 500)
             {
                 _logger.LogError(pe, pe.Message);
                 return StatusCode(pe.StatusCode, "Something went wrong!");
@@ -196,7 +200,7 @@ public class ProductController:ControllerBase
         }
         catch (ProductException pe)
         {
-            if (pe.StatusCode > 500)
+            if (pe.StatusCode >= 500)
             {
                 _logger.LogError(pe, pe.Message);
                 return StatusCode(pe.StatusCode, "Something went wrong!");
@@ -219,7 +223,7 @@ public class ProductController:ControllerBase
         }
         catch (ProductException pe)
         {
-            if (pe.StatusCode > 500)
+            if (pe.StatusCode >= 500)
             {
                 _logger.LogError(pe, pe.Message);
                 return StatusCode(pe.StatusCode, "Something went wrong!");

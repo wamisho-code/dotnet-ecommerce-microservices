@@ -18,7 +18,7 @@ public static class DependencyInjection
         service.AddDbContext<AppDb>(options=>
             options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
         service.AddScoped<IUserRepository,UserRepository>();
-        // 3. JWT Authentication
+        
         var jwtSecret = configuration["Jwt:SecretKey"]
                         ?? throw new InvalidOperationException("Jwt:SecretKey is missing from configuration.");
 

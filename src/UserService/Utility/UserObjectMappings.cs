@@ -1,5 +1,7 @@
 ﻿using Contracts.Events;
 using UserService.Application.Command;
+using UserService.Application.Dto;
+using UserService.Application.Query;
 using UserService.Domain;
 
 namespace UserService.Utility;
@@ -25,4 +27,14 @@ public class UserObjectMappings
             Phone: message.Phone,
             CreatedAt: message.createdAt
         );
+
+    public static UserProfileResponseDto ToUserProfileResponseDto(User user) =>
+        new UserProfileResponseDto(
+            FullName: user.FullName,
+            Email: user.Email,
+            Phone: user.Phone
+        );
+
+    public static GetUserProfileQuery ToUserProfileQuery(Guid id) =>
+        new GetUserProfileQuery(id);
 }

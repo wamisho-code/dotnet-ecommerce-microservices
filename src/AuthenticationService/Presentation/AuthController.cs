@@ -29,7 +29,7 @@ public class AuthController:ControllerBase
         }
         catch (AuthenticationException ae)
         {
-            if (ae.StatusCode > 500)
+            if (ae.StatusCode >= 500)
             {
                 _logger.LogError(ae, ae.Message);
                 return StatusCode(ae.StatusCode, "Something went wrong!");
@@ -53,7 +53,7 @@ public class AuthController:ControllerBase
         }
         catch (AuthenticationException ae)
         {
-            if (ae.StatusCode > 500)
+            if (ae.StatusCode >= 500)
             {
                 _logger.LogError(ae, ae.Message);
                 return StatusCode(ae.StatusCode, "Something went wrong!");

@@ -7,6 +7,7 @@ public class User
     public string FullName { get; private set; } = string.Empty;
     public string Email{get; private set; }= string.Empty;
     public string Phone{get; private set; }= string.Empty;
+
     public DateTime CreatedAt{get; private set; }
     public User(){}
     public static User Create(string fullName,Guid authAccountId,

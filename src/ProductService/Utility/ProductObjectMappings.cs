@@ -27,6 +27,7 @@ public class ProductObjectMappings
         return new ProductResponseDto
         {
             Id=product.Id,
+            SellerId = product.SellerId,
             Name = product.Name,
             Description = product.Description,
             Price = product.Price,
