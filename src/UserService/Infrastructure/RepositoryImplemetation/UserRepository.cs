@@ -32,7 +32,7 @@ public class UserRepository:IUserRepository
         try
         {
             var user =await _db.Users
-                .FirstOrDefaultAsync(u => u.Id == id, cancellationToken);
+                .FirstOrDefaultAsync(u => u.AuthAccountId == id, cancellationToken);
             return user;
         }
         catch (Exception e)

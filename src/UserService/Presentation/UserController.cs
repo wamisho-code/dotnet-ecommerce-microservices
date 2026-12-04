@@ -14,12 +14,13 @@ public class UserController:ControllerBase
 {
     private readonly IMediator _mediator;
     private readonly ILogger<UserController> _logger;
-    public UserController(IMediator mediator)
+    public UserController(IMediator mediator,ILogger<UserController> logger)
     {
         _mediator = mediator;
+        _logger = logger;
     }
 
-    [HttpGet("/user/profile/${id}")]
+    [HttpGet("profile/{id}")]
     public async Task<ActionResult<UserProfileResponseDto>> FetchUserProfile(Guid id)
     {
         try
@@ -28,7 +29,12 @@ public class UserController:ControllerBase
                 throw UserException.UserNotFound(Guid.Empty);
             var userId = (User.FindFirstValue(ClaimTypes.NameIdentifier));
             if (!userId.Equals(id.ToString()))
+            {
+                _logger.LogInformation($"ID1:{userId}\nId2:{id}");
                 throw UserException.UserNotFound(id);
+            }
+
+            ;
             var query = UserObjectMappings.ToUserProfileQuery(id);
             var result= await _mediator.Send(query);
             return StatusCode(StatusCodes.Status200OK, result);

@@ -67,6 +67,15 @@ public static class DependencyInjection
 
     public static IServiceCollection AddPresentation(this IServiceCollection service)
     {
+        service.AddCors(options =>
+        {
+            options.AddPolicy("NextJsPolicy", policy =>
+            {
+                policy.WithOrigins("http://localhost:3000")
+                    .AllowAnyHeader()
+                    .AllowAnyMethod();
+            });
+        });
         service.AddControllers();
         return service;
     }
