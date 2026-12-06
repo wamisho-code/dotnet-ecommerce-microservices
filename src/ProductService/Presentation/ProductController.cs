@@ -1,4 +1,5 @@
-﻿using MediatR;
+﻿using System.Security.Claims;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ProductService.Application.Dto;
@@ -13,19 +14,18 @@ public class ProductController:ControllerBase
 {
     private readonly IMediator _mediator;
     private readonly ILogger<ProductController> _logger;
-
-
+    
     public ProductController(IMediator mediator)
     {
         _mediator = mediator;
     }
-
     [HttpPost("post")]
     public async Task<ActionResult<ProductResponseDto>> PostProduct(CreateProductDto dto)
     {
         try
         {
-            var command = ProductObjectMappings.ToCreatProductCommand(dto);
+            var sellerId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            var command = ProductObjectMappings.ToCreatProductCommand(dto,sellerId);
             var result = await _mediator.Send(command);
             return  StatusCode(StatusCodes.Status201Created,result);
         }
@@ -119,7 +119,7 @@ public class ProductController:ControllerBase
         
     }
     [AllowAnonymous]
-    [HttpDelete("fetch-all")]
+    [HttpGet("fetch-all")]
     public async Task<ActionResult<bool>> GetAllProducts()
     {
         try

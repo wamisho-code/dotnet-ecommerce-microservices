@@ -38,6 +38,7 @@ public class Product
         return new Product
         {
             Id = Guid.NewGuid(),
+            SellerId = sellerId,
             Name = name.Trim(),
             Description = description?.Trim() ?? string.Empty,
             Price = price,

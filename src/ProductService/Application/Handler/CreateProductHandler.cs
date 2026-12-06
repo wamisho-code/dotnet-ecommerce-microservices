@@ -22,7 +22,7 @@ public class CreateProductHandler:IRequestHandler<CreatProductCommand,ProductRes
     {
         try
         {
-            var product = ProductObjectMappings.ToProduct(request.Dto);
+            var product = ProductObjectMappings.ToProduct(request.Dto,request.SellerId);
             var result= await _productRepository.AddProductAsync(product, cancellationToken);
             return ProductObjectMappings.ToProductResponseDto(result);
         }

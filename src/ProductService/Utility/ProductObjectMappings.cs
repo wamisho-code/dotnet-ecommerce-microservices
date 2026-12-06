@@ -8,7 +8,7 @@ namespace ProductService.Utility;
 
 public class ProductObjectMappings
 {
-    public static Product ToProduct(CreateProductDto dto)
+    public static Product ToProduct(CreateProductDto dto,Guid sellerId)
     {
         return Product.Create(
             name: dto.Name,
@@ -17,7 +17,7 @@ public class ProductObjectMappings
             price: dto.Price,
             stockQuantity: dto.StockQuantity,
             category: dto.Category,
-            sellerId:dto.SellerId
+            sellerId:sellerId
         );
     }
     
@@ -33,13 +33,14 @@ public class ProductObjectMappings
             Price = product.Price,
             ImageUrl = product.ImageUrl,
             StockQuantity = product.StockQuantity,
+            Category = product.Category,
             IsActive = product.IsActive,
             CreatedAt = product.CreatedAt
         };
     }
 
-    public static CreatProductCommand ToCreatProductCommand(CreateProductDto dto)
-        =>new CreatProductCommand{Dto = dto};
+    public static CreatProductCommand ToCreatProductCommand(CreateProductDto dto,Guid sellerId)
+        =>new CreatProductCommand{Dto = dto,SellerId = sellerId};
     
     public static DeleteProductCommand ToDeleteProductCommand(Guid id)
         => new DeleteProductCommand{id = id};

@@ -20,6 +20,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 app.UseHttpsRedirection();
+app.UseCors("NextJsPolicy");
 app.UseAuthorization();
 app.MapControllers();
 app.Run();
