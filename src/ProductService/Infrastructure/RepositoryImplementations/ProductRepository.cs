@@ -51,10 +51,12 @@ public class ProductRepository:IProductRepository
                 .OrderByDescending(p => p.CreatedAt)
                 .Select(p => new ProductResponseDto
                 {
+                    Id=p.Id,
                     Name = p.Name,
                     Description = p.Description,
                     ImageUrl = p.ImageUrl,
                     Price = p.Price,
+                    Category = p.Category,
                     StockQuantity = p.StockQuantity,
                     IsActive = p.IsActive,
                     CreatedAt = p.CreatedAt
