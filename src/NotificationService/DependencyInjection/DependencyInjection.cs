@@ -22,6 +22,17 @@ public static class DependencyInjection
         service.AddScoped<IEmailSenderRepository,EmailSenderRepository>();
         service.AddScoped<IRealtimeNotifier, SignalRNotifier>();
         service.AddSignalR();
+        
+        service.AddCors(options =>
+        {
+            options.AddPolicy("NextJsPolicy", policy =>
+            {
+                policy.WithOrigins("http://localhost:3000")
+                    .AllowAnyHeader()
+                    .AllowAnyMethod()
+                    .AllowCredentials();   // required by SignalR negotiate
+            });
+        });
         // 3. JWT Authentication
         var jwtSecret = configuration["Jwt:SecretKey"]
                         ?? throw new InvalidOperationException("Jwt:SecretKey is missing from configuration.");

@@ -15,9 +15,10 @@ public class ProductController:ControllerBase
     private readonly IMediator _mediator;
     private readonly ILogger<ProductController> _logger;
     
-    public ProductController(IMediator mediator)
+    public ProductController(IMediator mediator,ILogger<ProductController> logger)
     {
         _mediator = mediator;
+        _logger = logger;
     }
     [HttpPost("post")]
     public async Task<ActionResult<ProductResponseDto>> PostProduct(CreateProductDto dto)
@@ -91,12 +92,41 @@ public class ProductController:ControllerBase
             return StatusCode(StatusCodes.Status500InternalServerError, "Something went wrong!");
         }
     }
+    [HttpGet("get-my-product")]
+    public async Task<ActionResult<ProductResponseDto>> GetMyProductById()
+    {
+        try
+        {
+            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            Guid? userId = Guid.TryParse(userIdClaim, out var parsedId) ? parsedId : null;
+            if (!Guid.TryParse(userIdClaim, out var userId))
+                throw ProductException.AccountNotFound();
+            var query = ProductObjectMappings.ToGetMyProductQuery(userId!!);
+            var result = await _mediator.Send(query);
+            return StatusCode(StatusCodes.Status200OK, result);
+        }
+        catch (ProductException pe)
+        {
+            if (pe.StatusCode >= 500)
+            {
+                _logger.LogError(pe, pe.Message);
+                return StatusCode(pe.StatusCode, "Something went wrong!");
+            }
+            return StatusCode(pe.StatusCode, pe.Message);
+        }catch (Exception e)
+        {
+            _logger.LogError(e,e.Message);
+            return StatusCode(StatusCodes.Status500InternalServerError, "Something went wrong!");
+        }
+    }
 
     [HttpPost("verify")]
     public async Task<ActionResult> VerifyProduct(VerifyProductRequestDto dto)
     {
         try
         {
+            _logger.LogInformation($"Sellerid: {dto.SellerId}\nproductId:{dto.ProductId}");
+            
             var query = ProductObjectMappings.ToVerifyProductQuery(dto);
             var result = await _mediator.Send(query);
             if (result == false)
@@ -124,7 +154,8 @@ public class ProductController:ControllerBase
     {
         try
         {
-            var command = ProductObjectMappings.ToGetAllProductsQuery();
+            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var userId = Guid.TryParse(userIdClaim, out var parsedId) ? parsedId : Guid.Empty;            var command = ProductObjectMappings.ToGetAllProductsQuery(userId);
             var result = await _mediator.Send(command);
             return StatusCode(StatusCodes.Status200OK, result);
         }
@@ -189,7 +220,7 @@ public class ProductController:ControllerBase
             return StatusCode(StatusCodes.Status500InternalServerError, "Something went wrong!");
         }
     }
-    [HttpPost("change-price/{id}")]
+    [HttpPost("activate/{id}")]
     public async Task<ActionResult> ActivateProduct(Guid id)
     {
         try
@@ -212,7 +243,7 @@ public class ProductController:ControllerBase
             return StatusCode(StatusCodes.Status500InternalServerError, "Something went wrong!");
         }
     }
-    [HttpPost("change-price/{id}")]
+    [HttpPost("deactivate/{id}")]
     public async Task<ActionResult> DeActivateProduct(Guid id)
     {
         try

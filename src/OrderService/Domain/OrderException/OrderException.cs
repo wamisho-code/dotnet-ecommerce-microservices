@@ -7,7 +7,10 @@ public class OrderException:Exception
     {
         StatusCode = statusCode;
     }
-
+    public static OrderException SellerBuyerOverlap()
+    {
+        return new OrderException(StatusCodes.Status400BadRequest, "You can't order Your own product to your self");
+    }
     public static OrderException NoProductIdFound()
     {
         return new OrderException(StatusCodes.Status404NotFound, "Product can't be found");

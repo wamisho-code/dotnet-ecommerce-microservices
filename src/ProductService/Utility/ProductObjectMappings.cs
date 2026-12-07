@@ -46,11 +46,13 @@ public class ProductObjectMappings
         => new DeleteProductCommand{id = id};
     
 
-    public static GetAllProductsQuery ToGetAllProductsQuery()
-        => new GetAllProductsQuery();
+    public static GetAllProductsQuery ToGetAllProductsQuery(Guid userId)
+        => new GetAllProductsQuery(userId);
 
     public static GetProductByIdQuery ToGetProductByIdQuery(Guid id)
         => new GetProductByIdQuery { id = id };
+    public static GetMyProductQuery ToGetMyProductQuery(Guid id)
+        => new GetMyProductQuery( id);
 
     public static UpdateStockCommand ToUpdateStockCommand(OrderCreated orderCreated)
         => new UpdateStockCommand(orderCreated);

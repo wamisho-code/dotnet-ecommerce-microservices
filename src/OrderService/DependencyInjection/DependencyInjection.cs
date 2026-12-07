@@ -17,11 +17,12 @@ public static class DependencyInjection
         service.AddDbContext<AppDb>(options=>
             options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
         service.AddScoped<IOrderRepository,OrderRepository>();
-        
+        service.AddHttpContextAccessor();
+
         service.AddHttpClient<IProductServiceCommunicate, ProductServiceCommunicate>(client =>
         {
             client.BaseAddress = new Uri(configuration["Services:ProductService"]!);
-            client.Timeout = TimeSpan.FromSeconds(5);   
+            client.Timeout = TimeSpan.FromSeconds(30);   
         });
         
         // 3. JWT Authentication
@@ -69,6 +70,15 @@ public static class DependencyInjection
     public static IServiceCollection AddPresentation(this IServiceCollection service)
     {
         service.AddControllers();
+        service.AddCors(options =>
+                {
+                    options.AddPolicy("NextJsPolicy", policy =>
+                    {
+                        policy.WithOrigins("http://localhost:3000")
+                            .AllowAnyHeader()
+                            .AllowAnyMethod();
+                    });
+                });
         return service;
     }
 }

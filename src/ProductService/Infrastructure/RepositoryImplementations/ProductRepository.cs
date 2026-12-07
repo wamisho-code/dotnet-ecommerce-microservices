@@ -43,12 +43,40 @@ public class ProductRepository:IProductRepository
         }
     }
 
-    public async Task<List<ProductResponseDto>> GetAllProductAsync(CancellationToken cancellationToken)
+    public async Task<List<ProductResponseDto>> GetAllProductAsync(Guid userId,CancellationToken cancellationToken)
     {
         try
         {
             var products =await _db.Products
                 .OrderByDescending(p => p.CreatedAt)
+                .Where(p=>p.SellerId!=userId)
+                .Select(p => new ProductResponseDto
+                {
+                    Id=p.Id,
+                    Name = p.Name,
+                    Description = p.Description,
+                    ImageUrl = p.ImageUrl,
+                    Price = p.Price,
+                    Category = p.Category,
+                    StockQuantity = p.StockQuantity,
+                    IsActive = p.IsActive,
+                    CreatedAt = p.CreatedAt
+                }).ToListAsync(cancellationToken);
+            return products;
+        }
+        catch (Exception e)
+        {
+            throw ProductException.SomethingWentWrong(e);
+        }
+    }
+
+    public async Task<List<ProductResponseDto>> GetMyProductsAsync(Guid userId, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var products =await _db.Products
+                .OrderByDescending(p => p.CreatedAt)
+                .Where(p=>p.SellerId==userId)
                 .Select(p => new ProductResponseDto
                 {
                     Id=p.Id,
@@ -88,6 +116,7 @@ public class ProductRepository:IProductRepository
         {
             var product = await _db.Products
                 .FirstOrDefaultAsync(p => p.Id == productId && p.SellerId==sellerId, cancellationToken);
+            
             return product;
         }
         catch (Exception e)

@@ -7,8 +7,11 @@ public interface IProductRepository
 {
     Task<Product> AddProductAsync(Product product,CancellationToken cancellationToken);
     Task<bool> DeleteProductAsync(Product product,CancellationToken cancellationToken);
-    Task<List<ProductResponseDto>> GetAllProductAsync(CancellationToken cancellationToken);
+    Task<List<ProductResponseDto>> GetAllProductAsync(Guid userId,CancellationToken cancellationToken);
     Task<Product?> GetProductById(Guid id,CancellationToken cancellationToken);
+    Task<List<ProductResponseDto>> GetMyProductsAsync(Guid userId,CancellationToken cancellationToken);
+
+    
     Task<Product?> VerifyProductAsync(Guid productId, Guid sellerId, CancellationToken cancellationToken);
 
     Task UpdateProductDetails(Product product,UpdateProductDetailsDto dto,

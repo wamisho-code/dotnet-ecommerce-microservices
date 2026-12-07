@@ -19,7 +19,7 @@ public class GetAllProductsHandler:IRequestHandler<GetAllProductsQuery,List<Prod
     {
         try
         {
-            return await _productRepository.GetAllProductAsync(cancellationToken);
+            return await _productRepository.GetAllProductAsync(request.UserId,cancellationToken);
         }
         catch (ProductException)
         {

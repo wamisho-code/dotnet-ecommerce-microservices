@@ -20,6 +20,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors("NextJsPolicy"); 
 app.UseAuthentication();     
 app.UseAuthorization();
 app.MapGet("/", () => "NotificationService is running");
