@@ -20,19 +20,9 @@ public class CreateProductHandler:IRequestHandler<CreatProductCommand,ProductRes
 
     public async Task<ProductResponseDto> Handle(CreatProductCommand request, CancellationToken cancellationToken)
     {
-        try
-        {
-            var product = ProductObjectMappings.ToProduct(request.Dto,request.SellerId);
-            var result= await _productRepository.AddProductAsync(product, cancellationToken);
-            return ProductObjectMappings.ToProductResponseDto(result);
-        }
-        catch (ProductException)
-        {
-            throw;
-        }
-        catch (Exception e)
-        {
-            throw ProductException.SomethingWentWrong(e);
-        }
+        var product = ProductObjectMappings.ToProduct(request.Dto,request.SellerId);
+        var result= await _productRepository.AddProductAsync(product, cancellationToken);
+        return ProductObjectMappings.ToProductResponseDto(result);
+    
     }
 }

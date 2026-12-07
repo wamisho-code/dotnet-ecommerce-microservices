@@ -16,20 +16,12 @@ public class ChangePriceHandler:IRequestHandler<ChangePriceCommand>
 
     public async Task Handle(ChangePriceCommand request, CancellationToken cancellationToken)
     {
-        try
-        {
-            var product = await _productRepository.GetProductById(request.id, cancellationToken);
-            if (product == null)
-                throw ProductException.ProductNotFound();
-            await _productRepository.ChangePriceAsync(product, request.Dto.Price, cancellationToken);
-        }
-        catch (ProductException pe)
-        {
-            throw;
-        }
-        catch (Exception e)
-        {
-            throw ProductException.SomethingWentWrong(e);
-        }
+        var product = await _productRepository.GetProductById(request.ProductId, cancellationToken);
+        if (product == null)
+            throw ProductException.ProductNotFound();
+        if (product.SellerId != request.OwnerId)
+            throw ProductException.ForbiddenOperation();
+        await _productRepository.ChangePriceAsync(product, request.Dto.Price, cancellationToken);
+        
     }
 }

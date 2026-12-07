@@ -19,35 +19,19 @@ public class ProductServiceCommunicate : IProductServiceCommunicate
 
     public async Task<bool> VerifyProductAsync(VerifyProductRequestDto dto, CancellationToken cancellation)
     {
-        try
+        var token = _httpContextAccessor.HttpContext?.Request.Headers["Authorization"].ToString();
+        using var request = new HttpRequestMessage(HttpMethod.Post, "verify")
         {
-            var token = _httpContextAccessor.HttpContext?.Request.Headers["Authorization"].ToString();
-            
-            using var request = new HttpRequestMessage(HttpMethod.Post, "verify")
-            {
-                Content = JsonContent.Create(dto)
-            };
-
-            if (!string.IsNullOrEmpty(token))
-            {
-                request.Headers.TryAddWithoutValidation("Authorization", token);
-            }
-
-            var result = await _httpClient.SendAsync(request, cancellation);
-
-            if (result.StatusCode == HttpStatusCode.NotFound)
-                return false;
-
-            result.EnsureSuccessStatusCode();
-            return true;
-        }
-        catch (OrderException)
+            Content = JsonContent.Create(dto)
+        };
+        if (!string.IsNullOrEmpty(token))
         {
-            throw;
+            request.Headers.TryAddWithoutValidation("Authorization", token);
         }
-        catch (Exception e)
-        {
-            throw OrderException.SomethingWentWrong(e);
-        }
+        var result = await _httpClient.SendAsync(request, cancellation);
+        if (result.StatusCode == HttpStatusCode.NotFound)
+            return false;
+        result.EnsureSuccessStatusCode();
+        return true;
     }
 }

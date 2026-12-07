@@ -12,7 +12,10 @@ public class ProductException:Exception
     {
         StatusCode = statusCode;
     }
-    
+    public static ProductException ForbiddenOperation(string message = "Unauthorized.")
+    {
+        return new ProductException(StatusCodes.Status403Forbidden, message);
+    }
     public static ProductException ProductNotFound(string message = "Product not found.")
     {
         return new ProductException(StatusCodes.Status404NotFound, message);

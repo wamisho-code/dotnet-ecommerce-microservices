@@ -24,38 +24,28 @@ public class CreateOrderHandler:IRequestHandler<CreateOrderCommand,Guid>
 
     public async Task<Guid> Handle(CreateOrderCommand request, CancellationToken cancellationToken)
     {
-        try
-        {
-            var requestDto = OrderObjectMappings.ToVerifyProductRequest(request.Dto.ProductId, request.Dto.SellerId);
-            var productExist = await _productServiceCommunicate
-                .VerifyProductAsync(requestDto, cancellationToken);
-            if (!productExist)
-                throw OrderException.NoProductIdFound();
+        
+        var requestDto = OrderObjectMappings.ToVerifyProductRequest(request.Dto.ProductId, request.Dto.SellerId);
+        var productExist = await _productServiceCommunicate
+            .VerifyProductAsync(requestDto, cancellationToken);
+        if (!productExist)
+            throw OrderException.NoProductIdFound();
 
-            var order = OrderObjectMappings.ToOrder(request.Dto,request.BuyerId);
-            await _orderRepository.AddOrderAsync(order, cancellationToken);
-            await _publishEndpoint.Publish(
-                new OrderCreated(
-                    OrderId: order.Id,
-                    ProductId: order.ProductId,
-                    BuyerId:order.BuyerId,
-                    SellerId:order.SellerId,
-                    Quantity: order.Quantity,
-                    CustomerEmail: order.CustomerEmail,
-                    CreatedAt: order.CreatedAt
-                ),
-                cancellationToken
-            );
-            return order.Id;
-
-        }
-        catch (OrderException oe)
-        {
-            throw;
-        }
-        catch (Exception e)
-        {
-            throw OrderException.SomethingWentWrong(e);
-        }
+        var order = OrderObjectMappings.ToOrder(request.Dto,request.BuyerId);
+        await _orderRepository.AddOrderAsync(order, cancellationToken);
+        await _publishEndpoint.Publish(
+            new OrderCreated(
+                OrderId: order.Id,
+                ProductId: order.ProductId,
+                BuyerId:order.BuyerId,
+                SellerId:order.SellerId,
+                Quantity: order.Quantity,
+                CustomerEmail: order.CustomerEmail,
+                CreatedAt: order.CreatedAt
+            ),
+            cancellationToken
+        );
+        return order.Id;
+        
     }
 }

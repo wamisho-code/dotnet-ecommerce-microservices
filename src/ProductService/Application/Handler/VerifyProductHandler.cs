@@ -17,21 +17,11 @@ public class VerifyProductHandler:IRequestHandler<VerifyProductQuery,bool>
 
     public async Task<bool> Handle(VerifyProductQuery request, CancellationToken cancellationToken)
     {
-        try
-        {
-            var product = await _productRepository.VerifyProductAsync(request.Dto.ProductId,
-                request.Dto.SellerId, cancellationToken);
-            if (product == null)
-                return false;
-            return true;
-        }
-        catch (ProductException pe)
-        {
-            throw;
-        }
-        catch (Exception e)
-        {
-            throw ProductException.SomethingWentWrong(e);
-        }
+        var product = await _productRepository.VerifyProductAsync(request.Dto.ProductId,
+            request.Dto.SellerId, cancellationToken);
+        if (product == null)
+            return false;
+        return true;
+    
     }
 }

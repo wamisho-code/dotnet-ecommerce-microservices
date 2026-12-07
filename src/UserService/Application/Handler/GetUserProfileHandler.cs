@@ -20,21 +20,11 @@ public class GetUserProfileHandler:IRequestHandler<GetUserProfileQuery,UserProfi
 
     public async Task<UserProfileResponseDto> Handle(GetUserProfileQuery request, CancellationToken cancellationToken)
     {
-        try
-        {
-            var user = await _userRepository.UserExistsAsync(request.id, cancellationToken);
-            if (user == null)
-                throw UserException.UserNotFound(request.id);
-            var profile = UserObjectMappings.ToUserProfileResponseDto(user);
-            return profile;
-        }
-        catch (UserException ue)
-        {
-            throw;
-        }
-        catch (Exception e)
-        {
-            throw UserException.SomethingWentWrong(e);
-        }
+        var user = await _userRepository.UserExistsAsync(request.id, cancellationToken);
+        if (user == null)
+            throw UserException.UserNotFound(request.id);
+        var profile = UserObjectMappings.ToUserProfileResponseDto(user);
+        return profile;
+    
     }
 }

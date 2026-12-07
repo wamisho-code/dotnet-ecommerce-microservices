@@ -22,19 +22,11 @@ public class LoginHandler:IRequestHandler<LoginCommand,LoginResponseDto>
 
     public async Task<LoginResponseDto> Handle(LoginCommand request, CancellationToken cancellationToken)
     {
-        try
-        {
-            var email = request.Dto.Email.Trim().ToLowerInvariant();
-            var account = await _authRepository.GetByEmailAsync(email, cancellationToken);
-            
-            if (account is null || !_passwordService.Verify(account.PasswordHash, request.Dto.Password))
-                throw AuthenticationException.InvalidCredentials();
-            return _tokenService.GenerateToken(account);
-            
-        }
-        catch (Exception e)
-        {
-           throw AuthenticationException.SomethingWentWrong(e);
-        }
+        var email = request.Dto.Email.Trim().ToLowerInvariant();
+        var account = await _authRepository.GetByEmailAsync(email, cancellationToken);
+        
+        if (account is null || !_passwordService.Verify(account.PasswordHash, request.Dto.Password))
+            throw AuthenticationException.InvalidCredentials();
+        return _tokenService.GenerateToken(account);
     }
 }

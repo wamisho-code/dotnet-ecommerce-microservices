@@ -17,17 +17,6 @@ public class GetAllProductsHandler:IRequestHandler<GetAllProductsQuery,List<Prod
 
     public async Task<List<ProductResponseDto>> Handle(GetAllProductsQuery request, CancellationToken cancellationToken)
     {
-        try
-        {
-            return await _productRepository.GetAllProductAsync(request.UserId,cancellationToken);
-        }
-        catch (ProductException)
-        {
-            throw;
-        }
-        catch (Exception e)
-        {
-            throw ProductException.SomethingWentWrong(e);
-        }
+        return await _productRepository.GetAllProductAsync(request.UserId,cancellationToken);
     }
 }

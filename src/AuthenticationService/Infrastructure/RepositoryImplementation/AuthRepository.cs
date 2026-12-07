@@ -16,41 +16,19 @@ public class AuthRepository:IAuthRepository
 
     public Task AddAsync(AuthAccount account, CancellationToken cancellationToken)
     {
-        try
-        {
-            _db.AuthAccounts.AddAsync(account);
-            _db.SaveChangesAsync(cancellationToken);
-            return Task.CompletedTask;
-        }
-        catch (Exception e)
-        {
-            throw e;
-        }
+        _db.AuthAccounts.AddAsync(account);
+        _db.SaveChangesAsync(cancellationToken);
+        return Task.CompletedTask;
     }
 
     public Task<bool> EmailExistsAsync(string email, CancellationToken cancellationToken)
     {
-        try
-        {
-            return _db.AuthAccounts.AnyAsync(a => a.Email == email, cancellationToken);
-        }
-        catch (Exception e)
-        {
-            throw e;
-        }
+        return _db.AuthAccounts.AnyAsync(a => a.Email == email, cancellationToken);
     }
 
     public Task<AuthAccount?> GetByEmailAsync(string email, CancellationToken cancellationToken)
     {
-        try
-        {
-            return _db.AuthAccounts
+        return _db.AuthAccounts
                 .FirstOrDefaultAsync(a => a.Email == email, cancellationToken);
-        }
-        catch (Exception e)
-        {
-            throw e;
-        }
-        
     }
 }

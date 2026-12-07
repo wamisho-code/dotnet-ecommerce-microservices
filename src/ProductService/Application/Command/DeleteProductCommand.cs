@@ -4,5 +4,6 @@ namespace ProductService.Application.Command;
 
 public record DeleteProductCommand:IRequest<bool>
 {
-    public Guid id { get; set; }
+    public Guid productId { get; set; }
+    public Guid ownerId { get; set; }
 }

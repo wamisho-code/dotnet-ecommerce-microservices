@@ -16,18 +16,13 @@ public class ReduceStockHandle:IRequestHandler<UpdateStockCommand>
 
     public async Task Handle(UpdateStockCommand request, CancellationToken cancellationToken)
     {
-        try
-        {
-            var message = request.OrderCreated;
-            var product = await _productRepository.GetProductById(message.ProductId,cancellationToken);
-            if(product==null)
-                throw ProductException.ProductNotFound();
-            await _productRepository.ReduceStockAsync(product, message.Quantity, cancellationToken);
-        }
-        catch (Exception e)
-        {
-            Console.WriteLine(e);
-            throw;
-        }
+        var message = request.OrderCreated;
+        var product = await _productRepository.GetProductById(message.ProductId,cancellationToken);
+        if(product==null)
+            throw ProductException.ProductNotFound();
+        if (product.SellerId!=message.SellerId)
+            throw ProductException.ForbiddenOperation();
+        await _productRepository.ReduceStockAsync(product, message.Quantity, cancellationToken);
+        
     }
 }

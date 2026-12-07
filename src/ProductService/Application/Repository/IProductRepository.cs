@@ -18,7 +18,7 @@ public interface IProductRepository
         CancellationToken cancellationToken);
     Task ReduceStockAsync(Product product,int quantity,CancellationToken cancellationToken);
     Task IncreaseStockAsync(Product product,int quantity,CancellationToken cancellationToken);
-    
+    Task<bool> CheckOwnershipAsync(Guid ownerId, Guid productId);
     
     Task ChangePriceAsync(Product product,decimal price,CancellationToken cancellationToken);
     Task ActivateAsync(Product product,CancellationToken cancellationToken);

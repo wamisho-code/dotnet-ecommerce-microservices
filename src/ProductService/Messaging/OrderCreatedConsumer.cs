@@ -18,15 +18,8 @@ public class OrderCreatedConsumer:IConsumer<OrderCreated>
 
     public async Task Consume(ConsumeContext<OrderCreated> context)
     {
-        try
-        {
-            var message = context.Message;
-            var command = ProductObjectMappings.ToUpdateStockCommand(message);
-            await _mediator.Send(command);
-        }
-        catch (Exception e)
-        {
-            _logger.LogError(e,e.Message);
-        }
+        var message = context.Message;
+        var command = ProductObjectMappings.ToUpdateStockCommand(message);
+        await _mediator.Send(command);
     }
 }

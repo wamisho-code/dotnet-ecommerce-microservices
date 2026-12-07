@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using ProductService.Application.Repository;
+using ProductService.Domain.ProductException;
 using ProductService.Infrastructure;
 using ProductService.Infrastructure.RepositoryImplementations;
 using ProductService.Messaging;
@@ -67,6 +68,8 @@ public static class DependencyInjection
 
     public static IServiceCollection AddPresentation(this IServiceCollection service)
     {
+        service.AddExceptionHandler<GlobalExceptionHandler>();
+        service.AddProblemDetails();
         service.AddControllers();
         service.AddCors(options =>
         {

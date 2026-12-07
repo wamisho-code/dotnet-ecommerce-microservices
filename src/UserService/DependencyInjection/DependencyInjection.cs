@@ -3,6 +3,7 @@ using MassTransit;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using OrderService.Domain.OrderException;
 using UserService.Application.Repository;
 using UserService.Domain.DatabaseContext;
 using UserService.Infrastructure.RepositoryImplemetation;
@@ -67,6 +68,8 @@ public static class DependencyInjection
 
     public static IServiceCollection AddPresentation(this IServiceCollection service)
     {
+        service.AddExceptionHandler<GlobalExceptionHandler>();
+        service.AddProblemDetails();
         service.AddCors(options =>
         {
             options.AddPolicy("NextJsPolicy", policy =>

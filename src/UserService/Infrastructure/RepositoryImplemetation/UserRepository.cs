@@ -16,42 +16,21 @@ public class UserRepository:IUserRepository
 
     public async Task AddUserAsync(User user,CancellationToken cancellationToken)
     {
-        try
-        {
-            _db.Users.AddAsync(user);
-            await _db.SaveChangesAsync(cancellationToken);
-        }
-        catch (Exception e)
-        {
-            throw UserException.SomethingWentWrong(e);
-        }
+        _db.Users.AddAsync(user);
+        await _db.SaveChangesAsync(cancellationToken);
     }
 
     public async Task<User?> UserExistsAsync(Guid id,CancellationToken cancellationToken)
     {
-        try
-        {
-            var user =await _db.Users
-                .FirstOrDefaultAsync(u => u.AuthAccountId == id, cancellationToken);
-            return user;
-        }
-        catch (Exception e)
-        {
-            throw UserException.SomethingWentWrong(e);
-        }
+        var user =await _db.Users
+            .FirstOrDefaultAsync(u => u.AuthAccountId == id, cancellationToken);
+        return user;
     }
 
     public async Task<bool> DeleteUserAsync(User user,CancellationToken cancellationToken)
     {
-        try
-        {
-              _db.Users.Remove(user);
-              await _db.SaveChangesAsync(cancellationToken);
-              return true;
-        }
-        catch (Exception e)
-        {
-            throw UserException.SomethingWentWrong(e);
-        }
+      _db.Users.Remove(user);
+      await _db.SaveChangesAsync(cancellationToken);
+      return true;
     }
 }

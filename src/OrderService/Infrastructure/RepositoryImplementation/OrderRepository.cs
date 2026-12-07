@@ -16,16 +16,9 @@ public class OrderRepository:IOrderRepository
 
     public Task AddOrderAsync(Order order, CancellationToken cancellationToken)
     {
-        try
-        {
-            _db.Orders.AddAsync(order);
-            _db.SaveChangesAsync(cancellationToken);
-
-            return Task.CompletedTask;
-        }
-        catch (Exception e)
-        {
-            throw OrderException.SomethingWentWrong(e);
-        }
+        _db.Orders.AddAsync(order);
+        _db.SaveChangesAsync(cancellationToken);
+        return Task.CompletedTask;
+        
     }
 }

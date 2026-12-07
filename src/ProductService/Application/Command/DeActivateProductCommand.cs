@@ -2,4 +2,4 @@
 
 namespace ProductService.Application.Command;
 
-public record DeActivateProductCommand(Guid id):IRequest;
+public record DeActivateProductCommand(Guid ProductId,Guid OwnerId):IRequest;

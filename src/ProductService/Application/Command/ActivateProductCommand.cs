@@ -2,4 +2,4 @@
 
 namespace ProductService.Application.Command;
 
-public record ActivateProductCommand(Guid id):IRequest;
+public record ActivateProductCommand(Guid ProductId,Guid OwnerId):IRequest;

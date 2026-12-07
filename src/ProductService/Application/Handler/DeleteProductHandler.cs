@@ -16,20 +16,12 @@ public class DeleteProductHandler:IRequestHandler<DeleteProductCommand,bool>
 
     public async Task<bool> Handle(DeleteProductCommand request, CancellationToken cancellationToken)
     {
-        try
-        {
-            var product = await _productRepository.GetProductById(request.id, cancellationToken);
-            if (product == null)
-                throw ProductException.ProductNotFound($"Product with id:{request.id} is not found");
-            return await _productRepository.DeleteProductAsync(product, cancellationToken);
-        }
-        catch (ProductException pe)
-        {
-            throw;
-        }
-        catch (Exception e)
-        {
-            throw ProductException.SomethingWentWrong(e);
-        }
+        var product = await _productRepository.GetProductById(request.productId, cancellationToken);
+        if (product == null)
+            throw ProductException.ProductNotFound();
+        if (product.SellerId != request.ownerId)
+            throw ProductException.ForbiddenOperation();
+        return await _productRepository.DeleteProductAsync(product, cancellationToken);
+        
     }
 }

@@ -42,8 +42,8 @@ public class ProductObjectMappings
     public static CreatProductCommand ToCreatProductCommand(CreateProductDto dto,Guid sellerId)
         =>new CreatProductCommand{Dto = dto,SellerId = sellerId};
     
-    public static DeleteProductCommand ToDeleteProductCommand(Guid id)
-        => new DeleteProductCommand{id = id};
+    public static DeleteProductCommand ToDeleteProductCommand(Guid productId,Guid ownerId)
+        => new DeleteProductCommand{productId=productId,ownerId=ownerId};
     
 
     public static GetAllProductsQuery ToGetAllProductsQuery(Guid userId)
@@ -57,16 +57,16 @@ public class ProductObjectMappings
     public static UpdateStockCommand ToUpdateStockCommand(OrderCreated orderCreated)
         => new UpdateStockCommand(orderCreated);
 
-    public static UpdateProductDetailsCommand ToUpdateProductDetailsCommand(Guid id, UpdateProductDetailsDto dto)
-        => new UpdateProductDetailsCommand(id, dto);
+    public static UpdateProductDetailsCommand ToUpdateProductDetailsCommand(Guid productId,Guid ownerId, UpdateProductDetailsDto dto)
+        => new UpdateProductDetailsCommand(productId,ownerId, dto);
     
-    public static ChangePriceCommand ToChangePriceCommand(Guid id, ChangePriceDto dto)
-        => new ChangePriceCommand(id, dto);
+    public static ChangePriceCommand ToChangePriceCommand(Guid productId,Guid ownerId, ChangePriceDto dto)
+        => new ChangePriceCommand(productId, ownerId,dto);
     
-    public static ActivateProductCommand ToActivateProductCommand(Guid id)
-        => new ActivateProductCommand(id);
-    public static DeActivateProductCommand ToDeActivateProductCommand(Guid id)
-        => new DeActivateProductCommand(id);
+    public static ActivateProductCommand ToActivateProductCommand(Guid productId,Guid ownerId)
+        => new ActivateProductCommand(productId,ownerId);
+    public static DeActivateProductCommand ToDeActivateProductCommand(Guid productId,Guid ownerId)
+        => new DeActivateProductCommand(productId,ownerId);
 
     public static VerifyProductQuery ToVerifyProductQuery(VerifyProductRequestDto dto)
         => new VerifyProductQuery(dto);

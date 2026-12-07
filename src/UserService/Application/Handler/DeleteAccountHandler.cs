@@ -16,20 +16,10 @@ public class DeleteAccountHandler:IRequestHandler<DeleteAccountCommand,bool>
 
     public async Task<bool> Handle(DeleteAccountCommand request, CancellationToken cancellationToken)
     {
-        try
-        {
-            var user = await _userRepository.UserExistsAsync(request.id, cancellationToken);
-            if (user == null)
-                throw UserException.UserNotFound(request.id);
-            return await _userRepository.DeleteUserAsync(user, cancellationToken);
-        }
-        catch (UserException ue)
-        {
-            throw;
-        }
-        catch (Exception e)
-        {
-            throw UserException.SomethingWentWrong(e);
-        }
+        var user = await _userRepository.UserExistsAsync(request.id, cancellationToken);
+        if (user == null)
+            throw UserException.UserNotFound(request.id);
+        return await _userRepository.DeleteUserAsync(user, cancellationToken);
+        
     }
 }

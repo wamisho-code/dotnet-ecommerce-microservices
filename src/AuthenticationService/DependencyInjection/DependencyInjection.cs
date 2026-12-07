@@ -6,6 +6,7 @@ using MassTransit;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using OrderService.Domain.OrderException;
 
 namespace AuthenticationService.DependencyInjection;
 
@@ -65,6 +66,8 @@ public static class DependencyInjection
 
     public static IServiceCollection AddPresentation(this IServiceCollection service)
     {
+        service.AddExceptionHandler<GlobalExceptionHandler>();
+        service.AddProblemDetails();
         service.AddControllers();
         service.AddCors(options =>
         {
