@@ -17,6 +17,9 @@ public class CreateUserHandler:IRequestHandler<CreateUserCommand>
 
     public async Task Handle(CreateUserCommand request, CancellationToken cancellationToken)
     {
+        var checkUserExist = await _userRepository.CheckUserExistAsync(request.Email);
+        if (!checkUserExist)
+            throw UserException.EmailAlreadyTaken();
         var user = UserObjectMappings.ToUser(request);
         await  _userRepository.AddUserAsync(user, cancellationToken);
     }

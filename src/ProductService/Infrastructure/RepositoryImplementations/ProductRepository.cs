@@ -50,13 +50,7 @@ public class ProductRepository:IProductRepository
     
     }
 
-    public async Task<bool> CheckOwnershipAsync(Guid ownerId, Guid productId)
-    {
-        var isOwner = await _db.Products
-            .AnyAsync(p => p.Id == productId && p.SellerId == ownerId);
-        return isOwner;
     
-    }
 
     public async Task<List<ProductResponseDto>> GetMyProductsAsync(Guid userId, CancellationToken cancellationToken)
     {

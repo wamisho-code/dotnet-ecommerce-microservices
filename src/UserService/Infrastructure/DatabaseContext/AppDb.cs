@@ -14,7 +14,7 @@ public class AppDb:DbContext
         modelBuilder.Entity<User>(e =>
         {
             e.Property(u => u.FullName).IsRequired();
-            e.HasIndex(u => u.Email);
+            e.HasIndex(u => u.Email).IsUnique();
             e.Property(u => u.Phone).IsRequired();
             e.Property(u => u.AuthAccountId).IsRequired();
         });

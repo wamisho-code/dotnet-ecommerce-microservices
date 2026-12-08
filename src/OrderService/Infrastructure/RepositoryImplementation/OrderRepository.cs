@@ -14,11 +14,10 @@ public class OrderRepository:IOrderRepository
         _db = db;
     }
 
-    public Task AddOrderAsync(Order order, CancellationToken cancellationToken)
+    public async  Task AddOrderAsync(Order order, CancellationToken cancellationToken)
     {
         _db.Orders.AddAsync(order);
-        _db.SaveChangesAsync(cancellationToken);
-        return Task.CompletedTask;
+        await _db.SaveChangesAsync(cancellationToken);
         
     }
 }

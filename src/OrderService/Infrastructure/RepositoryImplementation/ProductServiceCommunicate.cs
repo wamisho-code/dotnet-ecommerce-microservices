@@ -28,10 +28,15 @@ public class ProductServiceCommunicate : IProductServiceCommunicate
         {
             request.Headers.TryAddWithoutValidation("Authorization", token);
         }
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+
         var result = await _httpClient.SendAsync(request, cancellation);
+        sw.Stop();
+        Console.WriteLine($"Product verify took {sw.ElapsedMilliseconds} ms, status {(int)result.StatusCode}");
         if (result.StatusCode == HttpStatusCode.NotFound)
             return false;
         result.EnsureSuccessStatusCode();
+        
         return true;
     }
 }

@@ -12,6 +12,8 @@ public class UserException:Exception
         new UserException(StatusCodes.Status400BadRequest, "Name is required");
     public static UserException EmailNotFound() =>
         new UserException(StatusCodes.Status400BadRequest, "Email is required");
+    public static UserException EmailAlreadyTaken() =>
+        new UserException(StatusCodes.Status400BadRequest, "Email already taken required");
     public static UserException PhoneNotFound() =>
         new UserException(StatusCodes.Status400BadRequest, "Phone is required");
     public static UserException AuthIdNotFound() =>

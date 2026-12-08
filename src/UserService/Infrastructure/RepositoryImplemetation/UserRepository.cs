@@ -20,6 +20,11 @@ public class UserRepository:IUserRepository
         await _db.SaveChangesAsync(cancellationToken);
     }
 
+    public async Task<bool> CheckUserExistAsync(string email)
+    {
+        return await _db.Users.AnyAsync(u => u.Email == email);
+    }
+
     public async Task<User?> UserExistsAsync(Guid id,CancellationToken cancellationToken)
     {
         var user =await _db.Users
