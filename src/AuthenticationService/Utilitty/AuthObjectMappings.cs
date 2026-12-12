@@ -25,6 +25,7 @@ public static class AuthObjectMappings
             AccountId: id,
             createdAt: createdAt
         );
+    
 
     
 }

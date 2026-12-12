@@ -1,6 +1,8 @@
 ﻿using AuthenticationService.Application.Dto;
+using AuthenticationService.Application.Validation;
 using AuthenticationService.Domain;
 using AuthenticationService.Utilitty;
+using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,18 +11,25 @@ namespace AuthenticationService.Presentation;
 [Route("api/auth")]
 public class AuthController:ControllerBase
 {
-    private readonly ILogger<AuthController> _logger;
+   
     private readonly IMediator _mediator;
+    private readonly IValidator<RegisterDto> _validator;
 
-    public AuthController(ILogger<AuthController> logger, IMediator mediator)
+    public AuthController(IMediator mediator,IValidator<RegisterDto> validator)
     {
-        _logger = logger;
         _mediator = mediator;
+        _validator = validator;
     }
 
     [HttpPost("register")]
     public async Task<ActionResult> Register(RegisterDto dto)
     {
+        var validatedDto = await _validator.ValidateAsync(dto);
+        if (!validatedDto.IsValid)
+            throw new AuthenticationException(
+                StatusCodes.Status400BadRequest,
+                validatedDto.ToDictionary().ErrorToString()
+                );
         var command = AuthObjectMappings.ToRegisterCommand(dto);
         await _mediator.Send(command);
         return StatusCode(StatusCodes.Status200OK, "Registered Successfully");
