@@ -1,7 +1,10 @@
 ﻿using System.Text;
+using AuthenticationService.Application.Dto;
 using AuthenticationService.Application.Repository;
+using AuthenticationService.Application.Validation;
 using AuthenticationService.Infrastructure.DatabaseContext;
 using AuthenticationService.Infrastructure.RepositoryImplementation;
+using FluentValidation;
 using MassTransit;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -47,6 +50,7 @@ public static class DependencyInjection
     public static IServiceCollection AddApplication(this IServiceCollection service,
         IConfiguration configuration)
     {
+        service.AddValidatorsFromAssemblyContaining<RegisterRequestValidator>();
         service.AddLogging();
         service.AddMediatR(cfg=>
             cfg.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly));
